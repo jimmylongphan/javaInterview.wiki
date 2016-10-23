@@ -24,6 +24,7 @@ Let your class assemble a dataset from your database and then store the complete
 
 
 [Scalability for Dummies 4 Asynchronism](http://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism)
+
 1. Referring to a web app this means doing the time-consuming work in advance and serving the finished work with a low request time. Turn dynamic content into static content. Script which is called every hour by a cronjob
 
 2. Sometimes customers has special requests.
