@@ -10,7 +10,8 @@ How can you make sure that a code change is sent to all your servers without one
 2. NoSQL database like MongoDB or CouchDB:  let your app do the dataset-joins, introduce a cache.
 
 [Scalability for Dummies 3 Cache](http://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache)
- “cache”  in-memory caches like Memcached or Redis. Please never do file-based caching.
+
+“cache”  in-memory caches like Memcached or Redis. Please never do file-based caching.
 A cache is a simple key-value store and it should reside as a buffering layer between your application and your data storage.
 
 1. Cached Database Queries
