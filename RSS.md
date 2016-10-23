@@ -1,3 +1,4 @@
+[RSS question on forum](https://forums.digitalpoint.com/threads/10-basic-rss-interview-questions.2511754/)
 1. What is RSS Feed?
 RSS (Rich Site Summary) is a format for delivering regularly changing web content. Many news-related sites, weblogs and other online publishers syndicate their content as an RSS Feed to whoever wants it.
 
