@@ -1,15 +1,18 @@
 [Scalability for Dummies 1 Clones](http://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones)
+
 Every server contains exactly the same codebase and does not store any user-related data, like sessions or profile pictures, on local disc or memory. 
 Sessions need to be stored in a centralized data store which is accessible to all your application servers. It can be an external database or an external persistent cache, like Redis. An external persistent cache will have better performance than an external database. By external I mean that the data store does not reside on the application servers. Instead, it is somewhere in or near the data center of your application servers. 
 How can you make sure that a code change is sent to all your servers without one server still serving old code? This tricky problem is fortunately already solved by the great tool Capistrano
 
 [Scalability for Dummies 2 Database](http://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database)
+
 1. MySQL: master-slave replication, upgrade your master server by adding RAM, RAM and more RAM
 2. NoSQL database like MongoDB or CouchDB:  let your app do the dataset-joins, introduce a cache.
 
 [Scalability for Dummies 3 Cache](http://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache)
  “cache”  in-memory caches like Memcached or Redis. Please never do file-based caching.
 A cache is a simple key-value store and it should reside as a buffering layer between your application and your data storage.
+
 1. Cached Database Queries
 Whenever you do a query to your database, you store the result dataset in cache. A hashed version of your query is the cache key. Main issue is the expiration
 When one piece of data changes (for example a table cell) you need to delete all cached queries 
@@ -17,6 +20,7 @@ When one piece of data changes (for example a table cell) you need to delete all
 Let your class assemble a dataset from your database and then store the complete instance of the class or the assembed dataset in the cache. When an update comes in, you load this object from cache and update it. Allows you to easily get rid of the object whenever something did change
 
 3. objects to cache:
+
 - user sessions (never use the database!)
 - fully rendered blog articles
 - activity streams
