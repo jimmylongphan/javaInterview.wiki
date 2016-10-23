@@ -1,3 +1,5 @@
+# [HiredinTech](https://www.hiredintech.com/classrooms/system-design/lesson/52)
+
 # [Palantir resource](http://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/)
 Generic resource
 
