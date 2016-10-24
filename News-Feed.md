@@ -3,7 +3,9 @@
 [Design News Feed 2](http://blog.gainlo.co/index.php/2016/04/05/design-news-feed-system-part-2/)
 
 [Yahoo’s New Research Model](https://yahooresearch.tumblr.com/post/139436148571/yahoos-new-research-model)
+
 [Etsy Activity Feeds Architecture](http://www.slideshare.net/danmckinley/etsy-activity-feeds-architecture/)
+
 [Twitter’s Approach](http://www.slideshare.net/nkallen/q-con-3770885)
 
 ## Question
