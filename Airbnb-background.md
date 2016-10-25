@@ -32,7 +32,29 @@
 - Prefer vertical partitions by application function for spreading load and isolating failures-
 - Airbnb message inboxo is 1/3 of database write. Partition it out to help with linear growth. It is an independent function, so cross-table joins can be eliminated.
 - Created new replica (message-master), then attach second-tier replica
-- 
+- minutes of downtown for new database promotion tradeoff with weeks of development time
+
+### Phase one: preplanning
+
+- Moving message inbox tables to a new database could render existing queries with cross-table joins invalid after the migration. 
+- One of the architectural tenets that we are working towards at Airbnb is that services should own their own data
+- move all of our relevant pipelines to consume the data exports of message-replica to ensure that we consume the newest data after the promotion.
+
+### Phase two: the operation
+
+1. Inform customer service team
+2. deploy change for message inbox to use new database, Zookeeper handles this
+3. Swap all message inbox write traffic to message master
+4. Kill all old database connections
+5. Verify replication caught up: newest entries in message inbox master, old message connections gone, new connections only on new message master
+6. promote message master
+7. Enable Multi-AZ deployment on newly promoted master
+8. Once metrics good, drop irrelevant tables.
+
+Project took 2 weeks, 7.5 minutes downtime, reduced size of database 20%.
+
+
+
 
 [Belong Anywhere: A Blog post from Brian Chesky] (http://blog.airbnb.com/belong-anywhere)
 
@@ -77,6 +99,27 @@
 - Everybody has different background, but we are connected by desire to connect 
 
 [Talk by our CTO, Nate - How Airbnb got started and where we are now] (https://www.youtube.com/watch?v=Ya0I6oz7q9U)
+
+Nate Blecharczyk at Startup School 2013
+- 4 years to get 4 million, 5th year got 9 million
+- 150k any night
+- Age of 14, get paid $1000 on the internet to write programs
+- Quit 7 months after first corporate job, wasn't learning.
+- Craigslist - roommates with Joe
+- Joe and friend they quit jobs to become entrepreneurs
+- Instead of Bed & Breakfast -> Air Bed & Breakfast, 3 designers decided to stay
+- Launch 2008 for SXSW, 12 people signed up for it
+- Handle payments beforehand to focus on hospitality
+- 3 clicks to book it, 
+- Michael Siegel CEO of Justin.tv -> knew of investors
+- Joe and Brian head to Justin.tv -> 
+- University Cafe to meet angel investor: leaves before finish smoothie
+- democratic convention in denver: 800 properties available, CNN interviews, 
+- trough of sorrow - work hard but nothing you do matters
+- need people who never give up
+- need $1000 a week to be profitable for rent/ramen
+- 600k Series C 
+
 
 [Understanding the mission of our company and how far we've come] (https://medium.com/@bchesky/a-great-new-year-650331381a41#.97qsbf1lg)
 
