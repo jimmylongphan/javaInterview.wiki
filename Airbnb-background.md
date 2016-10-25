@@ -6,6 +6,34 @@
 
 [Engineering Blog] (http://nerds.airbnb.com/)
 
+## Growth at Scale
+
+- Airbnb Referrals via Twitter
+- Twitter Card for referral page, viewers know it is authentic
+- Email, Facebook, everything else in "More" dropdown
+- Facebook Messenger: prioritized option in timeline sharing
+- Share individual photos of listings
+
+## Engineering Culture
+
+- good culture best work, bad culture soul-destroying
+- Hire around problem-solving: tools help to make the best decision
+- We work in tight working groups of generally 10 people or less with efficient lines of communication
+- 10 teams product, 4 teams infrastructure
+- Code reviews part of development
+- Instead of waiting for other team's priority, you can make changes yourself and they will code review
+- Negotiate trade-offs and deadlines
+- Do not mess up culture, Friday meetings/presentations, nerd caves
+
+
+## Partition main database
+
+- Leveraging MySQL replication to handle data consistency. Also listed in Amazon "RDS" Read Replica Promotion
+- Prefer vertical partitions by application function for spreading load and isolating failures-
+- Airbnb message inboxo is 1/3 of database write. Partition it out to help with linear growth. It is an independent function, so cross-table joins can be eliminated.
+- Created new replica (message-master), then attach second-tier replica
+- 
+
 [Belong Anywhere: A Blog post from Brian Chesky] (http://blog.airbnb.com/belong-anywhere)
 
 ## Introduction
