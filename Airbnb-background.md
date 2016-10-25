@@ -60,4 +60,4 @@
 - Economy powered by people and sharing
 - Started with 3 airbeds: now in 190 countries, except 4: Cuba, Syria, North Korea, Iran
 - local economies, diplomacy on street level
-- 
+
