@@ -1,0 +1,1 @@
+[Design trie framework](http://platformed.info/the-trie-framework-platforms/)
