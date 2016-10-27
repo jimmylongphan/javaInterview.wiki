@@ -106,3 +106,66 @@ Design a simplified version of Twitter where people can post tweets, follow othe
   - 100M HTTP requests to the site 
   - 2 billion "follow" relations
   - Some users and tweets can generate much more traffic than others
+
+## High-level Design
+
+Start from the top and define the main parts of the application. Divide the architecture in 2 parts
+1. Logic: handle all incoming requests to the application
+2. Data Storage: use to store all the data that needs to be persisted.
+
+### Logic
+
+Handle requests for
+1. posting new tweets 
+2. following a user
+3. favoriting a tweet
+4. displaying data about users and tweets
+
+First 3 operations require things to be written in a database. 4th one is reading data and returned to user, also is the most common use case based on the statement.
+
+Describe how the user will interact with the application and design something to support interactions. There will be a profile page for each user, which shows us the latest tweets and allow older tweets. Each page will have a follow button. Also a button on top that allows logged in users to open a dialog box and write a message. Then click a button the message will be stored and appear on profile page. This description helps you and the interviewer to be on the same page.
+
+## Handling user requests
+
+Expected daily load is 100 million requests. This is 1150 per second. Architecture should handle at least few thousand requests per second. What is the complexity of the requests that the application receives. For example, one request could require just one simple query to the database. It could also need heavier queries to run and CPU computations by the application.
+
+Another aspect is the technologies used for the application. Some solutions are better at concurrency and use less memory. 
+ - Read up on real-life examples of setups, web frameworks, hosting services.
+
+Vertical Scaling: If the load seems high you can scale up where you use better hardware with more CPU power. 
+
+Horizontal Scaling: Can design architecture in a way that spreads the computations over machines and distributes the load across them. This is better for scaling. This is more resilient if a few machines go down.
+
+Load balancer: handles initial traffic and sends requests to a set of servers running the application. 
+
+Our application should not need high memory or CPU usage. all requests should be serviceable with code that can run on regular machines and we can use those machines in parallel.
+
+Application logic implemented using a web framework where the apps handle HTTP requests, talks to database and renders the HTML pages by the user. (Node.js, Ruby on Rails, Angular.js, Ember.js, React.js)
+
+Now we have a load balancer and a set of application servers running behind it. The load balancer routes requests to the servers using some predefined logic and the application servers are able to understand the requests and return the proper data back to the user’s browser.
+
+## Storing the data
+
+We need to store data bout users and tweets. What needs to be stored?
+- user profiles with data fields
+- each user has set of tweets
+- users can follow other users, store these relationships
+- mark favorite tweets, another relationship
+1. Recording users as authors of tweets
+2. Record users who favorited a tweet
+
+Relations between data objects: users and tweets.
+10 million users, each user has profile data. Tweets are 10 million per day. 115 per second. 3.65 billion tweets. 140 char. 140 * 10B = 1.4 trillion char or 2.6 TB if 2 bytes per char and no compression.
+
+Connections between users and favorites of tweets. 2 billion connections and each connection will contain 2 IDs of users where first follows second. Store two 4-byte integer fields, 8*2B = 16B bytes or 16GB.
+
+20M new favorites per day. A year has 7.3B. We want to store 20B objects. IDs for tweets will be 8 byte fields and users have 4 bytes. 12 * 20B = 240 GB.
+
+Relational database for storing users, tweets, and connections between them. Expected size is 2.6 TB. 
+
+Memcached: use a caching solution to handle incoming read requests and it stands in front of database server. When a tweet or profile is popular there will be many requests, the cache will help by storing data in them without need to hit the database. 
+
+Database stores data on disk and will be slower than reading from memory. Memached and Redis stores data in memory is faster. We will have more control than the internal cache of databases. Harddrive speed vs RAM, CPU, and SSD. Add appropriate indexes to read queries fast, partition data in some way. 
+
+Draw simple diagrams. Interviewer may change requirements to see how you change design. We draw whole picture and not dig too deeply unless interviewer wants you to focus on a specific aspect and go into more details.
+
