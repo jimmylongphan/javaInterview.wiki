@@ -68,10 +68,27 @@ Divide into core components: frontend/backend, offline/online logic, data modeli
 ## Moments
 
 - Twitter shows you what's trending now in hashtags. This show you a list of interesting topics for different categories (news, sports, fun), get top tweets for those categories.
-1. Get hottest articles from news websites for the past 1-2 hours. For each article, find tweets related to it and figure out which category it belongs to. 
-2. Get all trending topics, get their category, show them in Moments.
-  A. Categorize each tweet/topic to a category (news, sports)
-  B. Generate and rank trending topics at current moment
-  C. Generate and rank tweets for each topic.
+- Get hottest articles from news websites for the past 1-2 hours. For each article, find tweets related to it and figure out which category it belongs to. 
+- Get all trending topics, get their category, show them in Moments.
+1. Categorize each tweet/topic to a category (news, sports)
+  - pre-define several topics and do supervised learning. Consider clustering. Text in tweets, user profiles, followers comments contain a lot of information to make the algorithm accurate
+2. Generate and rank trending topics at current moment
+3. Generate and rank tweets for each topic.
+  - Similar to first section
+
+## Search
+
+- Limit to general feed search (exclude user search and advanced search), no need for crawling.
+- Build indexing, ranking, and retrieval
+- Twitter is more about freshness and social signals
+- Give each feature/signal a weight and compute ranking score for each tweet. Rank them by score. Features include replay/retweet/favorite numbers/relevance/freshness/users popularity
+- Define core metrics:
+  - total number of searches per day, 
+  - tweet click followed by search
+
+## Conclusion
+
+Features are data-driven, but we don't need to be a machine learning expert. Have high level ideas about data analysis. Have great questions, and question your solution to understand the system.
+
 
 [Twitter HiredInTech] (https://www.hiredintech.com/classrooms/system-design/lesson/67)
