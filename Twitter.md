@@ -92,3 +92,17 @@ Features are data-driven, but we don't need to be a machine learning expert. Hav
 
 
 [Twitter HiredInTech] (https://www.hiredintech.com/classrooms/system-design/lesson/67)
+
+## Statement
+
+Design a simplified version of Twitter where people can post tweets, follow other people and favorite tweets.
+1. How many users do we expect?  10 million users generating around 100 million requests per day
+2. How connected are users?  Each user will be following 200 other users on average, but expect some extraordinary users with tens of thousands of followers
+3. How many requests generated from producing and favoriting tweets?  Expect maximum of 10 million tweets per day and each tweet will be favorited twice on average.
+  - 10 million users, 200 following.  200 * 10 = 2 billion edges
+  - 10 million tweets per day * 2 = 20 million favorites
+4. Only spend like 3 minutes clarifying the problem
+  - 20 tweet favorites per day
+  - 100M HTTP requests to the site 
+  - 2 billion "follow" relations
+  - Some users and tweets can generate much more traffic than others
