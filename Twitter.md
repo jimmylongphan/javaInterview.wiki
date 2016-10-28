@@ -283,3 +283,8 @@ Follow-up
 ## Additional Considerations
 
 ### Increased number of read requests
+
+### Scaling the database
+
+### Unexpected traffic
+
