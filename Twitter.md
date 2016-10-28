@@ -198,7 +198,7 @@ Relations between the tables
 3. users favorite tweets
 
 #### Table connections
-- ID of user that follows (follow_id)
+- ID of user that follows (follower_id)
 - ID of user that is followed (followee_id)
 - date of creation (created_at)
 
@@ -214,4 +214,22 @@ Queries
 - Fetch tweets for a user: filter tweets on user_id, build index over fields for quick queries
 - Indexes are used in an internal table like keys -> for faster lookup
 - Show recent tweets: Instead of all tweets, show recent 20, so filter on user_id and created_at.
-  - Can create another index for both <user_id, created_at>.  Put user_id first because it already has an existing index.
+- Can create another index for both <user_id, created_at>.  Put user_id first because it already has an existing index.
+- For each user we want to show the users that they follow and the users that follow them. This needs table connections.     
+    - follower_id is the is the filter for users followed by someone.
+    - followee_id is the filter for users following someone.
+    - build two indexes: follower_id and followee_id
+- Favorited tweets by a user?
+    - use table favorites. Join favorites with tweets and to filter by user_id for the user whose favorites we want to get. Columns for joins are tweet_id in favorites and id in tweets.
+    - add two indexes: user_id and tweet_id
+
+Do you think you could support with our database design the ability to display a page for a given user with their latest tweets that were favorited at least once?
+- Use the Table favorites but instead of filtering on user_id, we will have to the user_id from tweets table. Join 2 tables: favorites, tweets.  Filter by user_id in tweets. Already have indexes for tweet_id in favorites table, and the other in id field in table tweets. Also have index on user_id in tweets table.
+- TODO queries:
+1. Page that shows for a user a list of recent tweets that this user authored or favorited, ordered by date of creation
+2. For a given user A, build a page showing the recent tweets authored by users that A is following. 
+
+After creating indexes, writes are slower, but the benefits for read operations are significant.
+
+Useful skill to design relation database schemas, to optimize them and to have a discussion. 
+
