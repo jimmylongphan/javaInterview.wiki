@@ -169,3 +169,49 @@ Database stores data on disk and will be slower than reading from memory. Memach
 
 Draw simple diagrams. Interviewer may change requirements to see how you change design. We draw whole picture and not dig too deeply unless interviewer wants you to focus on a specific aspect and go into more details.
 
+## Low-level Issues
+
+Within limited time, talk about solutions, computing things like expected load, storage needed, required network throughput. 
+
+### Database schema
+
+If you're going to use a relational database for storing all the data could you draft the tables and the relations between them? 2 tables for users and tweets
+
+#### Table users
+- ID (id)
+- username (username)
+- full name( first_name & last_name)
+- password (password_hash & password_salt)
+- data of creation and last update(created_at & updated_at)
+- description (description)
+- other fields
+
+#### Table tweets
+- ID (id)
+- content (content)
+- date of creation (created_at)
+- user ID of author (user_id)
+
+Relations between the tables
+1. users create tweets - user_id in 2nd table
+2. users can follow users - 
+3. users favorite tweets
+
+#### Table connections
+- ID of user that follows (follow_id)
+- ID of user that is followed (followee_id)
+- date of creation (created_at)
+
+#### Table favorites
+- ID of user that favorited (user_id)
+- ID of favorited tweet (tweet_id)
+- date of creation (created_at)
+
+Queries
+- Retrieving details of a given user
+- Users table has both id and username fields, want uniqueness on both because it will be used as primary keys
+- Queries filter by username: want to build an index over this field to optimize times
+- Fetch tweets for a user: filter tweets on user_id, build index over fields for quick queries
+- Indexes are used in an internal table like keys -> for faster lookup
+- Show recent tweets: Instead of all tweets, show recent 20, so filter on user_id and created_at.
+  - Can create another index for both <user_id, created_at>.  Put user_id first because it already has an existing index.
