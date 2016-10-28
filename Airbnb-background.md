@@ -1,3 +1,11 @@
+[Airbnb AWS] (https://aws.amazon.com/solutions/case-studies/airbnb/)
+
+[Airbnb Data Infrastructure] (http://www.slideshare.net/InfoQ/data-infrastructure-at-airbnb)
+http://www.slideshare.net/InfoQ/data-infrastructure-at-airbnb
+http://www.slideshare.net/search/slideshow?searchfrom=header&q=airbnb+search+architecture%3A+presented+by+maxim+charkov%2C+airbnb&ud=any&ft=all&lang=**&sort=
+https://www.infoq.com/presentations/airbnb-data-infrastructure
+
+
 [Our open source projects] (https://github.com/airbnb)
 
 - 20 projects per page
