@@ -125,7 +125,7 @@ First 3 operations require things to be written in a database. 4th one is readin
 
 Describe how the user will interact with the application and design something to support interactions. There will be a profile page for each user, which shows us the latest tweets and allow older tweets. Each page will have a follow button. Also a button on top that allows logged in users to open a dialog box and write a message. Then click a button the message will be stored and appear on profile page. This description helps you and the interviewer to be on the same page.
 
-## Handling user requests
+### Handling user requests
 
 Expected daily load is 100 million requests. This is 1150 per second. Architecture should handle at least few thousand requests per second. What is the complexity of the requests that the application receives. For example, one request could require just one simple query to the database. It could also need heavier queries to run and CPU computations by the application.
 
@@ -144,7 +144,7 @@ Application logic implemented using a web framework where the apps handle HTTP r
 
 Now we have a load balancer and a set of application servers running behind it. The load balancer routes requests to the servers using some predefined logic and the application servers are able to understand the requests and return the proper data back to the user’s browser.
 
-## Storing the data
+### Storing the data
 
 We need to store data bout users and tweets. What needs to be stored?
 - user profiles with data fields
@@ -235,3 +235,49 @@ Useful skill to design relation database schemas, to optimize them and to have a
 
 ![](https://github.com/jimmylongphan/javaInterview/blob/master/twitter_problem_system_design.png)
 
+### Buildingi a RESTful API
+
+How the front-end talks to the back-end system. Expose a RESTful API on the back-end, has endpoints returning JSON objects as responses.
+- Fetch the profile details for a given user. It will return a JSON object containing the data fields of a given user if found or return status code 404 if not found.
+    
+    `GET /api/users/<username>`
+
+- Get the tweets of a user ordered by date. Can also have query parameters telling back-end we want paginated tweets. Default behavior returns recent 20. 
+
+    `GET /api/users/<username>/tweets`
+
+- Get the tweets to load next 20, or paginated results. Backend will get the 4th page of 20 tweets, instead of the 1st page with 20 tweets. 
+
+    `GET /api/users/<username>/tweets?page=4`
+
+- Get users following a target user, and the followed of that target user
+
+    `GET /api/users/<username>/followers`
+    `GET /api/users/<username>/followees`
+
+- Creating a new tweet
+
+    `POST /api/users/<username>/tweets`
+
+- Following a user
+    
+    `POST /api/users/<username>/followers`
+
+- Get list of all users that favorited a tweet
+
+    `GET /api/users/<username>/tweets/<tweet_id>/favorites`
+
+- Favoriting a tweet
+
+    `POST /api/users/<username>/tweets/<tweet_id>/favorites`
+
+There will be several endpoints to make the application work. They are based on our main entities. 
+Need authentication to allow only valid users to our API.
+
+Follow-up
+- Identify bottlenecks and scale the system
+- Add complications to the problem and lead the discussion
+
+## Additional Considerations
+
+### Increased number of read requests
