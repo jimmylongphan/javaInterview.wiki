@@ -284,7 +284,25 @@ Follow-up
 
 ### Increased number of read requests
 
+First place of bottleneck is the database. It could be overwhelmed by all the read requests.
+1. Replication: increase the number of database instances that hold a copy of the data and allow the application to read this data. But will increase write requests
+2. Shard: spread the data across different machines. Helps if we need to write more data than before. 
+
+Web application could not handle the load and lead to slow response times. Our high-level design allows horizontal scaling to run the application. Instruct the load-balancer to send requests to the additional machines. 
+
+Third party services like Amazon or Heroku are beneficial because they can add new machines to your environment. Just need to pay for them. Amazon has a large stack of services that provide reliable and scalable environment.
+
+Improve load balancing. It could be a bottleneck if there is only one. Use DNS and direct requests for our domain to different machines while also acting as load balancers.
+
 ### Scaling the database
+
+If the read/write requests per second are increased significantly. For relational database, the proper indexes running on a single machine could be overloaded. 
+- Use memory cache solution in front of the database such as Redis or Memcached to store the results from the read requests. 
+
+Data can grow quickly. Partition the data and store it in separate servers to increase availability and spread the load. Sharding the data could be good approach. But it also adds complications.
 
 ### Unexpected traffic
 
+Some users will have more followers than others. Some tweets will have many retweets for a period of time. This will increase the load on our database. Cache solution will help a lot. Retrieve the popular and repeating requests from the application and avoid querying the database.
+
+There can be peak usage on the servers. If the servers do not respond quickly enough, they can timeout. Auto-scaling of computing nodes will help such as the ones from Amazon and Heroku. 
