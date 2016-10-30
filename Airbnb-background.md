@@ -1,9 +1,75 @@
 [Airbnb AWS] (https://aws.amazon.com/solutions/case-studies/airbnb/)
 
 [Airbnb Data Infrastructure] (http://www.slideshare.net/InfoQ/data-infrastructure-at-airbnb)
-http://www.slideshare.net/InfoQ/data-infrastructure-at-airbnb
 http://www.slideshare.net/search/slideshow?searchfrom=header&q=airbnb+search+architecture%3A+presented+by+maxim+charkov%2C+airbnb&ud=any&ft=all&lang=**&sort=
 https://www.infoq.com/presentations/airbnb-data-infrastructure
+
+Apache Mesos 
+- Chronos
+- Marathon
+- Storm
+Distributed computing platform or a distributed operating system. Master/slave architecture. One master is elected and slaves handled by ZooKeeper. Other slaves can become masters. 
+Master
+- Manages resources
+- Acts a sa go-between for slaves and frameworks
+- libprocess
+  - components communicate
+- master
+  - offers slaves resoruces
+  - central station for cluster
+- slave
+  - most of the work. configured with a resource policy
+  - slaves execute tasks, submitted by frameworks
+  - task resource limits enforced with cgroups, if they exceed memory limit, they will be killed
+  - slaves can be restarted without killing tasks
+- framework
+  - applications that run on Mesos
+  - Example is Hadoop
+  - decide if resources are sufficient before launching a task
+  - once tasks are launched, frameworks must wait for status updates and monitor the state of tasks
+  - saves state in ZooKeeper
+  - Marathon can pre-empt other frameworks such as Hadoop
+- Frameworks
+  1. Hadoop - batch processing
+  2. Storm - stream processing
+  3. Chronos - task scheduling
+  4. Marathon or Aurora - long running services
+
+Chronos - created by AirBnb
+Task scheduler that runs on Mesos. Distributed cron on Mesos. Can schedule tasks or intervals. 
+
+Apache Aurora - created by Twitter
+Service framework and for running long services. Web servers that serve content. API requests and response. 
+
+Marathon - Runs services on Mesos
+ - Lives at mesosphere
+
+Mesos
+- Slaves execute tasks, slaves are independent. 
+- High availability
+- Automated infrastructure: every machine is the same, maintenance is just starting and stopping slaves.
+
+
+Airpad
+- Ruby library for deploying applications on Mesos with Marathon
+- Depends upon SmartStack, Airbnb's service discovery tool
+    - internal discovery tool, announces services that are running
+- Experiments
+  1. Kafka
+  2. Cassandra
+  3. Presto
+  4. Chronos
+  5. Marathon
+  6. Hadoop JobTracker
+  7. Other internal tools
+
+Lessons
+- Manage state early. Replicated services such as Cassandra, Kafka, HDFS, replicated storage HDFS
+- Better to over-provision than under-provision
+
+Chef
+- Ruby tool to manage configuration.
+- Deploy credentials safely
 
 
 [Our open source projects] (https://github.com/airbnb)
