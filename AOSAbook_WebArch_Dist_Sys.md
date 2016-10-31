@@ -39,7 +39,7 @@ We want upload to be efficient, but care most about fast delivery. Similar to a 
 - System should be easy to maintain
 - Since image hosting doesn't have high profit margins, the system needs to be cost-effective
 
-~[imagehosting1](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/imageHosting1.jpg)
+![imagehosting1](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/imageHosting1.jpg)
 
 In this example, the system must be fast, data is reliable and all highly scalable. A small version can easily be hosted on a single server.
 
