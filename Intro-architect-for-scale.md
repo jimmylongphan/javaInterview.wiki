@@ -48,6 +48,7 @@ Important earlier in the development process than load-balancing. Helps design w
 ## Application versus database caching
 
 Two approaches to caching
+
 1. application caching
 2. database caching
 
