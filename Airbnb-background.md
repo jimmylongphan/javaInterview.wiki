@@ -1,23 +1,20 @@
 TODO questions
-alien dictionary
-test justification
-boggle game
-meetings - variation (no overlap)
-merge intervals - sorted list
-
-design
-database
-google reader
-
-home high freqeuncy problem
-low frequency problem
-nested iterator
-
-slide game - very hard???
-NFA to DFA transformation
-Hilbert's curve
-Design Airbnb translation system
-rectangles intersect
+- alien dictionary
+- test justification
+- boggle game
+- meetings - variation (no overlap)
+- merge intervals - sorted list
+- design
+- database
+- google reader
+- home high freqeuncy problem
+- low frequency problem
+- nested iterator
+- slide game - very hard???
+- NFA to DFA transformation
+- Hilbert's curve
+- Design Airbnb translation system
+- rectangles intersect
 
 
 [Airbnb AWS] (https://aws.amazon.com/solutions/case-studies/airbnb/)
