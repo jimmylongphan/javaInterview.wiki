@@ -7,7 +7,7 @@ Load balancing achieved by both horizontal scaling and redundancy
 1. Horizontal scaling: where systems increases capacity linearly by adding hardware. Adding machines can double or increase capacity by an amount.
 2. Redundancy: Not disrupted by loss of a server. Losing server just means the capacity is decreased.
 
-![load_balance](https://github.com/jimmylongphan/javaInterview/blob/master/images/load_balance.png)
+![load_balance](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/load_balance.png)
 
 Load balancing is the process of spreading requests across multiple resources according to some metric
 
@@ -52,7 +52,7 @@ Two approaches to caching
 1. application caching
 2. database caching
 
-![app_cache](https://github.com/jimmylongphan/javaInterview/blob/master/images/app_cache.png)
+![app_cache](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/app_cache.png)
 
 Application caching requires explicit integration in the application code. Code will check if value is in the cache, else retrieve it from database. Then write into cache, or Least Recently Used Algorithm. 
 
@@ -67,7 +67,7 @@ Application caching requires explicit integration in the application code. Code 
         return json.loads(user_blob)
 
 Database caching
-![database_cache](https://github.com/jimmylongphan/javaInterview/blob/master/images/database_cache.png)
+![database_cache](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/database_cache.png)
 
 Database by default has some caching. It can be tweaked to increase performance. One example is creating your indexes. A benefit is that the code is faster without having to write specific code changes. An example is a configuration for Cassandra row caches.
 
@@ -77,7 +77,7 @@ Most potent in performance where all of data is in memory. Memcached and Redis a
 
 ## Content Distribution Networks
 
-![cdn](https://github.com/jimmylongphan/javaInterview/blob/master/images/cdn.png)
+![cdn](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/cdn.png)
 
 Good for serving static media. CDN will provide geographic distribution for static media so application servers will handle dynamic pages. A benefit is that static pages will load quicker without straining the app servers.
 
@@ -107,7 +107,7 @@ Dividing the work between off-line work handled by a consumer and in-line work d
 1. Perform no work in the consumer and inform user that the task will occur offline through a polling mechanism. Such as provisioning virtual machines.
 2. Perform work in-line to appear to the user that a task is completed but finish afterwards. An example is updating a Twitter users timeline, but their followers timeline later.
 
-![message_queue](https://github.com/jimmylongphan/javaInterview/blob/master/images/message_queue.png)
+![message_queue](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/message_queue.png)
 
 Message queues allow you to create a separate machine pool to perform off-line processing rather than burden web application servers. Allows you to target increases in resources to your current performance or throughput bottleneck rather than uniformly increasing resources across bottleneck and non-bottleneck systems.
 
@@ -121,7 +121,7 @@ Examples are Python Celery, cronjobs in a Puppet config.
 
 Dealing with large quantity of data. Support map-reduce using Hadoop, Hive, HBase.
 
-![map_reduce](https://github.com/jimmylongphan/javaInterview/blob/master/images/map_reduce.png)
+![map_reduce](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/map_reduce.png)
 
 Adding a map-reduce layer makes it possible to perform data and/or processing intensive operations in a reasonable amount of time. Examples are calculating users in a social graph or generating analytics reports.
 
@@ -131,7 +131,7 @@ For small systems, you can use adhoc queries on a SQL database, but will not sca
 
 Most applications start with web application communicating with a database. Add platform layer where web applications talk to platform layer and then those communicate to database.
 
-![platform_layer](https://github.com/jimmylongphan/javaInterview/blob/master/images/platform_layer.png)
+![platform_layer](https://github.com/jimmylongphan/javaInterview/blob/master/images/intro_architect/platform_layer.png)
 
 Separating the platform and web application allow you to scale pieces independently. If we add new API, can add new platform servers without affecting web application tier. Specialing the servers role opens up a level of configuration optimization. Database machines have high I/O load and benefit from solid state drives. Application servers do not read desk as often so they can benefit with more CPU.
 
