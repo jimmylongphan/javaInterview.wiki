@@ -47,7 +47,7 @@ Important earlier in the development process than load-balancing. Helps design w
 
 ## Application versus database caching
 
-2 approaches to caching
+Two approaches to caching
 1. application caching
 2. database caching
 
@@ -106,7 +106,7 @@ Dividing the work between off-line work handled by a consumer and in-line work d
 1. Perform no work in the consumer and inform user that the task will occur offline through a polling mechanism. Such as provisioning virtual machines.
 2. Perform work in-line to appear to the user that a task is completed but finish afterwards. An example is updating a Twitter users timeline, but their followers timeline later.
 
-~[message_queue](https://github.com/jimmylongphan/javaInterview/blob/master/images/message_queue.png)
+![message_queue](https://github.com/jimmylongphan/javaInterview/blob/master/images/message_queue.png)
 
 Message queues allow you to create a separate machine pool to perform off-line processing rather than burden web application servers. Allows you to target increases in resources to your current performance or throughput bottleneck rather than uniformly increasing resources across bottleneck and non-bottleneck systems.
 
