@@ -79,3 +79,54 @@ In the image server application, all images would have redundant copies on other
 
 ### Partitions
 
+Large data sets may be unable to fit on a single server. An operation requires too many resources, diminishing performance. We can scale vertically or horizontally.
+
+Vertically means adding more resources to a single server. This means adding more hard dries to a single server or a better CPU. Vertical means the single resource can handle more on its own.
+
+Horizontal scaling means adding more nodes. Adding another server or splitting the load across nodes for scaling. This should be design from the beginning to avoid cumbersome separation later on.
+- Break services into partitions or shards
+- Partitions can be distributed such that each logical set is separate such as location or different types of users.
+
+A single file server can be replaced by multiple file servers each with is own unique set of images. As disks become full, add more nodes. The design requires a scheme that maps an image to a specific server such as hashing the image name. Or an image can be assigned an incremental ID, then the retrieval only needs to look at the servers that are mapped to those IDs.
+
+![imageHosting4](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/imageHosting4.png)
+
+Data locality: the closer the data to the operation, the better the performance of the system. Problematic to have data spread across multiple servers. Fetching information across the network is costly.
+
+Inconsistency: Different services reading and writing from a shared resource, potentially there is another race condition. If a read happens before an update, then the data is inconsistent. If a user changes the name of an image and another user requests the image, they may not get the latest image name.
+
+Partitioning allows each problem to be split by data, load, usage patterns, into manageable chunks. There are risks but they can be mitigated and handling failures.
+
+### The building blocks of fast and scalable data access
+
+LAMP stack applications
+~[simpleWeb](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/simpleWeb.png)
+
+As web applications grow, there are two challenges
+
+1. Scaling access to the app server
+2. Scaling access to the database
+
+App server is typically minimized and often shared-nothing architecture. This makes the app server horizontally scalable. The heavy lifting is pushed down the stack to the database server and supporting services. Real scaling occurs here.
+
+![overSimpleWeb](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/overSimpleWeb.png)
+
+Problems with data
+
+1. scability of storage
+2. fast access to data
+
+For example, you have many TB of data and want to allow users to access small portions of random data. 
+
+![accessingData](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/accessingData.png)
+
+This is challenging  because it is costly to load TBs of data into memory because of disk I/O. Reading from disk is slower than memory. Memory is 6x for sequential reads and 100000x for random reads. Even with unique IDs, finding out where to get the data can be an arduous task. 
+
+Options that make access to data easier:
+
+1. Caches
+2. Proxies
+3. Indexes
+3. Load Balancers
+
+### Caches
