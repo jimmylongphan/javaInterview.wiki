@@ -234,7 +234,7 @@ After creating indexes, writes are slower, but the benefits for read operations 
 Useful skill to design relation database schemas, to optimize them and to have a discussion. 
 
 
-![](https://github.com/jimmylongphan/javaInterview/blob/master/twitter_problem_system_design.png)
+![](https://github.com/jimmylongphan/javaInterview/blob/master/images/twitter_problem_system_design.png)
 
 
 ### Buildingi a RESTful API
