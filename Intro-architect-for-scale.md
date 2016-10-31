@@ -10,12 +10,14 @@ Load balancing achieved by both horizontal scaling and redundancy
 ![load_balance](https://github.com/jimmylongphan/javaInterview/blob/master/images/load_balance.png)
 
 Load balancing is the process of spreading requests across multiple resources according to some metric
+
 - random
 - round-robin
 - weighted
 - current status: available, not responding, error
 
-Loads need to be balanced between user requests and web servers, but need to be balanced at every stage to achieve full scalability and redundancy for the system. 
+Loads need to be balanced between user requests and web servers, but need to be balanced at every stage to achieve full scalability and redundancy for the system.
+
 1. User to web servers
 2. Web servers to platform layer
 3. platform layer to database
@@ -36,6 +38,7 @@ HAProxy is an example. It runs locally on boxes and each service has a local bou
 ## Caching
 
 Helps use the resources re already have. Caching involves
+
 1. precalculating results such as visits for a domain in a day
 2. pre-generating expensive indexes
 3. storing copies of frequently accessed data in a faster backend such as Redis or Memcache
@@ -84,6 +87,7 @@ If we do not have a CDN yet, we can make the transition easier by serving static
 ## Cache Invalidation
 
 Need to maintain consistency between caches and source of truth (database). If it is a single datacenter, it is straightforward. At a high level, each time a value changes
+
 1. Write the new value into the cache (write-through cache). This is preferable because reduces load on backend database.
 2. Delete the current value from the cache and allow read-through cache to populate it later.
 
@@ -98,6 +102,7 @@ Some operations have a long latency such as propagating social graph or it needs
 For processing you want to perform inline with a request but is too slow, then use a message queue. They allow the web applications to quickly publish messages to a queue and have consumer processes perform the processing outside the scope and timeline of the client request.
 
 Dividing the work between off-line work handled by a consumer and in-line work done by the web application depends entirely on the interface to users.
+
 1. Perform no work in the consumer and inform user that the task will occur offline through a polling mechanism. Such as provisioning virtual machines.
 2. Perform work in-line to appear to the user that a task is completed but finish afterwards. An example is updating a Twitter users timeline, but their followers timeline later.
 
