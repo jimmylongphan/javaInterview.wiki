@@ -23,7 +23,7 @@ Factors central to all large web applications:
 3. partitions
 4. handling failure
 
-### Example :Image Hosting Application
+### Example: Image Hosting Application
 
 Hosting and delivering lots of images have challenges in architecture that address cost-effective, highly available, and has low latency.
 
@@ -130,3 +130,46 @@ Options that make access to data easier:
 3. Load Balancers
 
 ### Caches
+
+Cache take advantage of the locality of reference principle: recently requested data is likely to be requested again. Used in hardware, OS, web browsers, web applications, etc. A cache is short-term memory; limited space, but is faster than original source, and recent. Caches exist at all levels in architecture, but found closer to front end.
+
+The image below shows adding a cache on the request layer node.
+
+![cache](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/cache.png)
+
+Placing a cache on the request layer node enables local storage of response data. Each time a request is made, the node returns local cache data if it exists. If it is not in the ache, the node will query the data from disk. Cache on the request node can be on its own memory or disk. This is still faster than going over the network.
+
+![multipleCaches](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/multipleCaches.png)
+
+If the request layer is expanded to multiple nodes, each nodes can have its own cache. If the load balancer goes to different nodes for each request, the cache will miss. 
+
+### Global Cache
+
+All the nodes use the same single cache space. Add a server or file store that is faster than the original store and is accessible by all request layer nodes. Each request node will query the cache first. A drawback is that the global cache may be overwhelmed. 
+
+Two types of global cache:
+
+1. Cache itself will retrieve data from data store
+2. Request nodes will retrieve data from data store and update cache
+
+![globalCache1](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/globalCache1.png)
+![globalCache2](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/globalCache2.png)
+
+Majority of applications use type 1. Some cases use type 2 such as the cache is used for very large files, or cache misses will overwhelm the cache. Another case is where the data is static and do not need to be evicted. 
+
+### Distributed Cache
+
+Each node owns its own part of cached data. An example is a fridge, cupboards, and lunch box to store your food. Cache is divided using a hashing function so a request node will know where to look for data. Each node has a piece of the cache and can request the data from the cache of another node before going to the data store. Adding nodes can increase cache space.
+
+A disadvantage is when a node is missing. This can be remedied by adding copies of the data on different nodes, but this can get complicated when we start adding and removing nodes. This makes it harder for horizontal scaling. Even if cache misses, nodes can still reach the data store.
+
+![distributedCaching](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/distributedCaching.png)
+
+Caches makes things faster for more requests but at the cost of storage space. Memory cache is usually more expensive than disk.
+
+Memcached is popular open source and works as both local and distributed cache. It is basically an in-memory key value store optimized for data storage and fast lookups O(1).
+
+Facebook uses $GLOBALS and APC caching at the language level helps function calls and results faster. Facebook global cache is scalable such as one function call accessing the cache could make many requests in parallel for data stored on different Memcached servers. Allows higher performance and keep a central place for the data store.
+
+### Proxies
+
