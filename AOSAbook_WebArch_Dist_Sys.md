@@ -247,3 +247,26 @@ Load balancers allow you to expand a system capacity and are essential in system
 
 ### Queues
 
+Need effective management of writes. Complex systems can take non-deterministic times on writes. Data may be written on different servers or indexes or system is under high load. For tasks that may take a long time, achieving performance requires the ability to have asynnchrony in the system such as with queues.
+
+![synchronousRequest](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/synchronousRequest.png)
+
+For example, a system where each client requests a task to be serviced. Each client sends requests to the server and the server completes and returns the results. When the server is under load, responses can take longer and the clients have to wait in a synchronous request.
+
+If the client is waiting, it is not working until it receives results. With load balancing, it is still difficult to ensure fair distribution of work. If the server fails, the clients also fail. Solving this requires the abstraction between the client's request and the actual work performed on it.
+
+![queues](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/queues.png)
+
+A task comes in, added to the queue, and then workers pick up the next task when they have capacity. Tasks can be writes to database or generating thumbnails. When clients submit tasks, they no longer wait but receive the acknowledgement that it was received. The acknowledgment can be used to reference the results.
+
+Queues enable clients to work in an asynchronous manner, providing strategic abstraction of a client's request and its response. 
+- In synchronous system, no difference between request and reply and cannot be handled separately. 
+- In asynchronous system, client requests a task, the service acknowledges the task, then client can check the status of the task, and request results once it is completed. While the client is waiting, it can perform other work. This is how queues and messages are used in distributed systems.
+
+Queues provide some protection from service outages and failures. It is easy to have queues retry requests that failed. It is more preferable to have a queue that has quality of service guarantee than expose clients to outages.
+
+Queues are fundamental in managing distributed communication between different parts of any large-scale distributed system, and there are ways to implement them. Examples are RabbitMQ, ActiveMQ, Zookeeper, and Redis.
+
+## Conclusion
+
+Designing efficient systems with fast access to lots of data is exiting and there are tools to enable applications. There will be more innovation in this space.
