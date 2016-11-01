@@ -1,0 +1,1 @@
+[Design patterns](https://dzone.com/refcardz/design-patterns)
