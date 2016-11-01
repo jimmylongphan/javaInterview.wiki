@@ -173,3 +173,77 @@ Facebook uses $GLOBALS and APC caching at the language level helps function call
 
 ### Proxies
 
+A proxy server is an intermediate piece of hardware/software that receives requests from clients and relays them to the backend servers. Used to filter requests, log requests, and transform requests.
+
+![proxies](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/proxies.png)
+
+Collapsed forwarding
+Helpful when coordinating requests from multiple servers, providing opportunities to optimize request traffic from a system-wide perspective. One way to use proxy to speed up data access is to collapse the same requests together into one request, return a single result, and return to clients. 
+
+If there is a request across several nodes and that data is not in the cache, the proxy and collapse all of those requests into one and so we only need one request from disk. There may be a slight delay for individual requests while collapsing, but this will improve performance for high loads, if that same data is requested over and over. Instead of a cache, we optimize the requests to the data store.
+
+In a LAN proxy, the clients do not need their own IPs to connect to the internet, the LAN will collapse the calls from the clients for the same content. 
+
+![collapseRequests](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/collapseRequests.png)
+
+Another way to use a proxy is to collapse requests for data that are spatially close together in the data store. An example is if nodes requests for partB1 and partB2. The proxy can collapse those requests into one and then query the data store. This helps when randomly accessing across TBs of data. Batching requests helps when there is limited caching.
+
+![collapseRequestsSpatial](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/collapseRequestsSpatial.png)
+
+Proxies and caches can be used together, but it is better to put cache in front of the proxy because the cache is serving from memory. If cache is behind the server, this will add latency to requests.
+
+Examples of proxies are Squid and Varnish. They offer optimizations for client-server communication. Can be used as reverse proxy at the web server to improve performance.
+
+### Indexes
+
+Using an index to access data is good for optimizing data access for databases. Index trade off increase storage overhead and writes, but have faster reads. A use case if having data sets in TB but the payloads are in KB. Finding the small payload over a large data is challenging to do quickly. The large data set can be spread over several devices.
+
+![indexes](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/indexes.jpg)
+
+Can be used like a table of contents that directs you to the location where your data lives. An example is looking for a part of data B and the index is sorted by data type A, B, and C. The index will tell you the location of data B. Then you can seek to B location and get the part.
+
+Indexes are stored in memory or local to the incoming request. Berkely DBs (BDBs) and tree-like data structures are commonly used to store data in ordered lists, ideal for access with an index.
+
+Often there are many layers of indexes that serve as a map, moving you from one location to the next until you reach the specific piece of data
+
+![multipleIndexes](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/multipleIndexes.jpg)
+
+Can create several different views of the same data. For large data sets, this defines different filters without resorting to creating additional copies of the data.
+
+Imagine using a image hosting system to store images of book pages. Clients can query the text in the images. All the book images take many servers to store the files and finding one page is involving. First inverse indexes to query for arbitrary words and word tuples need to be accessible. There is the challenge of navigating to the exact page in the book, retrieving the right images for the results.
+
+Inverted Index example
+
+    Words                                Books
+    being awesome                        B, C, D
+    always                               C
+    believe                              B
+
+An intermediate index would contain words, location, and information on Book B. The nested architecture uses less space than if all info is in one index.
+
+Example is Google Books, 100,000,000 books and each book is 10 pages with 250 words per page. An index containing each word once is over a terabyte of storage. This shows that indexes for tuples, locations, and counts can add up quickly.
+
+Creating intermediate indexes and representing the data in smaller sections makes big data problems more manageable. Data can be spread and still accessed quickly. Used by modern search engines.
+
+### Load Balancers
+
+Role is to distribute load across a set of nodes responsible for servicing requests. Allows multiple nodes to service the same function in the system. Their purpose is to handle a lot of simultaneous connections and route those connections to the request nodes. Allows the system to scale more requests by adding more nodes.
+
+![loadBalancer](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/loadBalancer.png)
+
+Different algorithms: random, round robin, criteria such as memory or CPU utilization. Can be implemented as software or hardware appliances.
+
+In a distributed system, load balancers are found at the front of the system, such that all incoming requests are routed accordingly. In a complex system, the request can also be routed to other load balancers.
+
+Similar to proxies, load balancers can route a request depending on the type of request. 
+
+A challenge is managing user-session specific data. In e-commerce, if you only have one client, it is easy to process the flow of an order. If the user is routed to one node for a session, then another node on their next visit, there can be inconsistencies. Make the sessions sticky so the user is always routed to the same node, but it is hard to handle failover if the node fails.
+
+If a system only has a couple of nodes, using round robin DNS makes sense because load balancers can be expensive. Larger systems may have scheduling, load-balancing algorithms such as random, round robin, CPU, and memory utilization. All of these algorithsm allow traffic and requests to be distributed and reliability failover.
+
+Diagnosing problems can be difficult. In high load situations, load balancers may remove nodes that are not responsive, but this will increase the load for the remaining nodes. Extensive monitoring is important because the overall throughput is decreases, but the nodes are overloaded.
+
+Load balancers allow you to expand a system capacity and are essential in system architecture. Can test the health of a node and remove it if it is unresponsive. Takes advantage of the distributed nodes in the system.
+
+### Queues
+
