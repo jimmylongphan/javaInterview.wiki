@@ -2,10 +2,15 @@ TODO questions
 - alien dictionary leetcode 269
 - test justification leetcode 68
 - boggle game leetcode 212
-- meetings - variation (no overlap)
-- merge intervals - sorted list
+- meetings - variation (no overlap) - we can first merge intervals, then the leftover is the no overlap
+- merge intervals - leetcode 56 sorted list
+- minimum cost???
 - design
 - database
+- [15 puzzle](https://en.wikipedia.org/wiki/15_puzzle) https://en.wikipedia.org/wiki/15_puzzle Onsite, the first round, achieve a sliding game, that is, before a child playing the kind of squares, squares, a total of eight blocks, from 1-8, a vacant block and then disrupted by SLIDE after reduction, the question should be extended to N grids, the first to achieve this game and then for an arbitrary BOARD
+- 1. mincost of flight from start to end if allowed at most k connections this question on the best of it with BFS, visited dot recording mincost do pruning. If space is limited on the use of iterative deepening search. 
+The first question is the standard bellman ford shortest path algorithm ah.
+This algorithm is dp, and its nature is the i-th iteration find the length of the shortest of i or less. It is entirely subject requirements
 - google reader
 - home high freqeuncy problem
 - low frequency problem
