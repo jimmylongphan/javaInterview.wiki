@@ -14,7 +14,7 @@ Design a news feed system for Facebook. When users go to their home page, they w
 
 ## Subproblems
 
-Divide into front-end and back-end. Covering three back-end subprlems.
+Divide into front-end and back-end. Covering three back-end subproblems.
 
 1. Data model: Schema to store user and feed object. Trade-offs when we try to optimize the system on read/write.
 2. Feed ranking: ranking based chronologically.
@@ -26,6 +26,7 @@ Divide into front-end and back-end. Covering three back-end subprlems.
 2. Feed object: feedID, feedType, content, metadata, images, videos
 
 Relational database
+
 1. user-feed relation: Create a user-feed table that stores userID and corresponding feedID. For a single user, it can contain multiple entries if he has published many feeds.
 2. friend relation: Create a friend table. Adjacency list is most common. It is a collection of unordered lists that represent a finite graph.  If we see all the users as nodes in a giant graph, edges that connect nodes are a friend relation. Use a friend table that contains two userIDs in each entry to model the edge. Easy to fetch all friends of a user or check if two users are friends.
 
@@ -36,6 +37,7 @@ Let's say we fetch all friends of a user. The system will get all userIDs of fri
 Can optimize through denormalization, which adds redundant data and reduce the joins to speed up read. Store the feed content together with the feedID in the user-feed table so we don't need the feed table anymore.
 
 Disadvantages:
+
 - Data redundancy: We are storing redundant data, which occupies storage space, but speeds up reads
 - Data consistency: Whenever we update the feed, we need to update both the feed table and the user-feed table. Increases complexity of the system. 
 - Decide to optimize either read or write.
@@ -62,6 +64,7 @@ Facebook uses EdgeRank
 For each news update you have, whenever another user interacts with that feed, they're creating an edge (actions, likes, comments).
 
 Edge rank uses 3 signals:
+
 1. Affinity score: For each news feed, affinity score evaluates how close you are to this user. Means you are more likely to care about feeds from your friends than strangers.
 2. Edge weight: Importance of an edge such as comments are worth more than likes.
 3. Time decay: Older stories are less interesting and so have less score. 
@@ -78,8 +81,9 @@ In time factor, if you used to interact with a friend a lot but decreased recent
 If a user loads all the feeds from friends, it can be costly if that user has lot of friends and each of them have numerous updates. To load all feeds from friends, the system requires at least 2 joins (get friends list and feed list)
 
 Approaches to feed publishing:
+
 1. Push: once a user has published a feed, we push the new feed to all their friends. The advantage is that you do not need to go through your friends list and get their feeds. It reduces read operation. The downside is that the write operation is large because there can be a lot of friends for the feed.
-2. Pull: Feeds only fetched when users are loading their home pages. This approach is good for write because it happens less often. But read operation can be slow because there may be a lot of friends and content. Even using denormalization which duplicates data may not e enough.
+2. Pull: Feeds only fetched when users are loading their home pages. This approach is good for write because it happens less often. But read operation can be slow because there may be a lot of friends and content. Even using denormalization which duplicates data may not be enough.
 
 ## Selective fanout
 
