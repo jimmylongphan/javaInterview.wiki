@@ -2,7 +2,7 @@ TODO questions
 - alien dictionary leetcode 269
 - test justification leetcode 68
 - boggle game leetcode 212
-- meetings - variation (no overlap) - we can first merge intervals, then the leftover is the no overlap
+- meetings - variation (no overlap) - we can first merge intervals, then the leftover is the no overlap. We can simply loop over the merged meetings, and the idle meetings will be the (currentInterval endTime, nextInterval startTime).
 - merge intervals - leetcode 56 sorted list
 - minimum cost???
 - design
