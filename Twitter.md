@@ -96,6 +96,7 @@ Features are data-driven, but we don't need to be a machine learning expert. Hav
 ## Statement
 
 Design a simplified version of Twitter where people can post tweets, follow other people and favorite tweets.
+
 1. How many users do we expect?  10 million users generating around 100 million requests per day
 2. How connected are users?  Each user will be following 200 other users on average, but expect some extraordinary users with tens of thousands of followers
 3. How many requests generated from producing and favoriting tweets?  Expect maximum of 10 million tweets per day and each tweet will be favorited twice on average.
@@ -110,12 +111,14 @@ Design a simplified version of Twitter where people can post tweets, follow othe
 ## High-level Design
 
 Start from the top and define the main parts of the application. Divide the architecture in 2 parts
+
 1. Logic: handle all incoming requests to the application
 2. Data Storage: use to store all the data that needs to be persisted.
 
 ### Logic
 
 Handle requests for
+
 1. posting new tweets 
 2. following a user
 3. favoriting a tweet
@@ -147,10 +150,12 @@ Now we have a load balancer and a set of application servers running behind it. 
 ### Storing the data
 
 We need to store data bout users and tweets. What needs to be stored?
+
 - user profiles with data fields
 - each user has set of tweets
 - users can follow other users, store these relationships
 - mark favorite tweets, another relationship
+
 1. Recording users as authors of tweets
 2. Record users who favorited a tweet
 
@@ -178,6 +183,7 @@ Within limited time, talk about solutions, computing things like expected load, 
 If you're going to use a relational database for storing all the data could you draft the tables and the relations between them? 2 tables for users and tweets
 
 #### Table users
+
 - ID (id)
 - username (username)
 - full name( first_name & last_name)
@@ -187,27 +193,32 @@ If you're going to use a relational database for storing all the data could you 
 - other fields
 
 #### Table tweets
+
 - ID (id)
 - content (content)
 - date of creation (created_at)
 - user ID of author (user_id)
 
 Relations between the tables
+
 1. users create tweets - user_id in 2nd table
 2. users can follow users - 
 3. users favorite tweets
 
 #### Table connections
+
 - ID of user that follows (follower_id)
 - ID of user that is followed (followee_id)
 - date of creation (created_at)
 
 #### Table favorites
+
 - ID of user that favorited (user_id)
 - ID of favorited tweet (tweet_id)
 - date of creation (created_at)
 
 Queries
+
 - Retrieving details of a given user
 - Users table has both id and username fields, want uniqueness on both because it will be used as primary keys
 - Queries filter by username: want to build an index over this field to optimize times
@@ -224,8 +235,10 @@ Queries
     - add two indexes: user_id and tweet_id
 
 Do you think you could support with our database design the ability to display a page for a given user with their latest tweets that were favorited at least once?
+
 - Use the Table favorites but instead of filtering on user_id, we will have to the user_id from tweets table. Join 2 tables: favorites, tweets.  Filter by user_id in tweets. Already have indexes for tweet_id in favorites table, and the other in id field in table tweets. Also have index on user_id in tweets table.
 - TODO queries:
+
 1. Page that shows for a user a list of recent tweets that this user authored or favorited, ordered by date of creation
 2. For a given user A, build a page showing the recent tweets authored by users that A is following. 
 
@@ -277,6 +290,7 @@ There will be several endpoints to make the application work. They are based on 
 Need authentication to allow only valid users to our API.
 
 Follow-up
+
 - Identify bottlenecks and scale the system
 - Add complications to the problem and lead the discussion
 
@@ -285,6 +299,7 @@ Follow-up
 ### Increased number of read requests
 
 First place of bottleneck is the database. It could be overwhelmed by all the read requests.
+
 1. Replication: increase the number of database instances that hold a copy of the data and allow the application to read this data. But will increase write requests
 2. Shard: spread the data across different machines. Helps if we need to write more data than before. 
 
