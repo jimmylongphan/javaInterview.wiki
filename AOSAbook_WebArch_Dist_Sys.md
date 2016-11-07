@@ -18,6 +18,7 @@ The principles above are the basis for decisions when designing an architecture,
 ## The Basics
 
 Factors central to all large web applications:
+
 1. services
 2. redundancy
 3. partitions
@@ -33,6 +34,7 @@ This system has users that upload their images to a central server and the image
 2. ability to query for an image
 
 We want upload to be efficient, but care most about fast delivery. Similar to a Content Delivery Network (CDN) edge server. CDN uses an edge server to store content in many locations so content is geographically closer to the users resulting in faster performance.
+
 - No limit to number of images stored so storage scalability needs to be considered
 - low latency for image downloads
 - If the user uploads an image, the image is always there (data reliability)
@@ -84,6 +86,7 @@ Large data sets may be unable to fit on a single server. An operation requires t
 Vertically means adding more resources to a single server. This means adding more hard dries to a single server or a better CPU. Vertical means the single resource can handle more on its own.
 
 Horizontal scaling means adding more nodes. Adding another server or splitting the load across nodes for scaling. This should be design from the beginning to avoid cumbersome separation later on.
+
 - Break services into partitions or shards
 - Partitions can be distributed such that each logical set is separate such as location or different types of users.
 
@@ -260,6 +263,7 @@ If the client is waiting, it is not working until it receives results. With load
 A task comes in, added to the queue, and then workers pick up the next task when they have capacity. Tasks can be writes to database or generating thumbnails. When clients submit tasks, they no longer wait but receive the acknowledgement that it was received. The acknowledgment can be used to reference the results.
 
 Queues enable clients to work in an asynchronous manner, providing strategic abstraction of a client's request and its response. 
+
 - In synchronous system, no difference between request and reply and cannot be handled separately. 
 - In asynchronous system, client requests a task, the service acknowledges the task, then client can check the status of the task, and request results once it is completed. While the client is waiting, it can perform other work. This is how queues and messages are used in distributed systems.
 
