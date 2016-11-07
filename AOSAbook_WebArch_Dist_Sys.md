@@ -103,7 +103,7 @@ Partitioning allows each problem to be split by data, load, usage patterns, into
 ### The building blocks of fast and scalable data access
 
 LAMP stack applications
-~[simpleWeb](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/simpleWeb.png)
+![simpleWeb](https://github.com/jimmylongphan/javaInterview/blob/master/images/aosabook_matsudaira/simpleWeb.png)
 
 As web applications grow, there are two challenges
 
