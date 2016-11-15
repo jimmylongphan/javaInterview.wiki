@@ -1,3 +1,41 @@
+[Basic questions] (http://www.tecmint.com/basic-mysql-interview-questions-for-database-administrators/)
+
+1. list all databases
+   `show databases;`
+
+2. switch to new database
+  `use databaseName;`
+
+3. list all tables in database
+  `show tables;`
+
+4. get all field name and type
+  `describe table_name;`
+
+5. delete table
+  `drop table table_name;`
+
+6. delete a database
+  `drop database database-name;`
+
+7. show all contents
+  `select * from table_name;`
+
+8. see all field from table
+  `select uid from oc_users;`
+
+9. create two fields on a condition
+  `select create_time, name from table_name where name="bob";`
+
+10. get all the records based on 2 conditions from table
+  `select * from table_name WHERE name = "mint" AND address = "test.com"`
+
+11. get all records based on 2 conditions with a not
+  `SELECT * FROM table_name WHERE name != "bob" AND address = "test.com"`
+
+12. number of rows in a table
+  `select count(*) from table_name;`
+
 [50 MySQL Questions] (http://career.guru99.com/top-50-mysql-interview-questions-answers/)
 
 1. What is MySQL?
@@ -76,5 +114,6 @@
   - PHP, jdbc, odbc, c, python, perl, ruby, CAP11PHP, Ado.net5.mxj
 
 17. What does a TIMESTAMP do on UPDATE CURRENT_TIMESTAMP data type?
+
 
   
